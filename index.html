@@ -1,0 +1,889 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>GarmentsPro 2026 Cloud</title><style>
+  :root { --primary:#1e3a8a; --accent:#0d9488; --bg:#f1f5f9; --card:#ffffff; --text:#0f172a; --danger:#dc2626; --success:#16a34a; --warn:#d97706; }
+  * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); padding-bottom:60px; }
+  header { background:linear-gradient(135deg,var(--primary),#172554); color:#fff; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; box-shadow:0 2px 6px rgba(0,0,0,.2); }
+  header h1 { margin:0; font-size:1.05rem; letter-spacing:.5px; }
+  .sync-pill { font-size:.7rem; background:rgba(255,255,255,.15); padding:3px 8px; border-radius:99px; display:inline-block; margin-top:2px; }
+  .nav-tabs { display:flex; background:#fff; border-bottom:2px solid #cbd5e1; overflow-x:auto; position:sticky; top:54px; z-index:99; }
+  .tab-btn { flex:1; min-width:85px; padding:11px 6px; border:none; background:none; font-weight:700; font-size:.78rem; color:#64748b; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
+  .tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); background:#eff6ff; }
+  .container { max-width:960px; margin:14px auto; padding:0 12px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .card { background:var(--card); border-radius:10px; padding:14px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,.08); border:1px solid #e2e8f0; }
+  .card h2 { margin:0 0 10px 0; font-size:.95rem; color:var(--primary); border-bottom:1px solid #e2e8f0; padding-bottom:6px; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .grid-4 { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  @media(min-width:650px){ .grid-4 { grid-template-columns:repeat(4,1fr); } }
+  label { display:block; font-size:.75rem; font-weight:700; color:#475569; margin-bottom:3px; }
+  input, select { width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:7px; font-size:.9rem; margin-bottom:8px; background:#fff; }
+  .num-input { width:68px; padding:6px; text-align:center; margin:0; font-weight:700; }
+  .btn { background:var(--primary); color:#fff; border:none; padding:11px 14px; border-radius:8px; font-weight:700; font-size:.88rem; cursor:pointer; width:100%; }
+  .btn:active { opacity:.85; }
+  .btn-accent { background:var(--accent); }
+  .btn-sm { padding:6px 10px; font-size:.76rem; width:auto; border-radius:6px; }
+  .stat-box { background:#f8fafc; border-left:4px solid var(--primary); padding:9px; border-radius:6px; border:1px solid #e2e8f0; }
+  .stat-box.green { border-left-color:var(--success); }
+  .stat-box.orange { border-left-color:var(--warn); }
+  .stat-box.red { border-left-color:var(--danger); }
+  .stat-box small { font-size:.68rem; color:#64748b; font-weight:700; display:block; }
+  .stat-box .val { font-size:1.05rem; font-weight:800; margin-top:2px; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.8rem; }
+  th, td { padding:7px 6px; border-bottom:1px solid #e2e8f0; text-align:left; }
+  th { background:#f8fafc; color:#475569; font-weight:700; }
+  .badge-in { background:#dcfce7; color:#166534; padding:2px 6px; border-radius:4px; font-weight:700; font-size:.7rem; }
+  .badge-out { background:#fee2e2; color:#991b1b; padding:2px 6px; border-radius:4px; font-weight:700; font-size:.7rem; }
+  .badge-boss { background:#fef3c7; color:#92400e; padding:2px 6px; border-radius:4px; font-weight:700; font-size:.7rem; }
+  .badge-staff { background:#e0f2fe; color:#075985; padding:2px 6px; border-radius:4px; font-weight:700; font-size:.7rem; }
+  #lockScreen { position:fixed; inset:0; background:#0f172a; z-index:9999; display:flex; justify-content:center; align-items:center; padding:16px; }
+  .lock-card { background:#1e293b; color:#fff; padding:22px; border-radius:14px; width:100%; max-width:390px; border:1px solid #334155; text-align:center; }
+  .mach-box { background:#0f172a; padding:10px; border-radius:8px; font-family:monospace; font-size:1.15rem; color:#38bdf8; letter-spacing:2px; margin:8px 0; border:1px dashed #475569; user-select:all; }
+@media print { body * { visibility: hidden !important; } #payslipModal, #payslipModal * { visibility: visible !important; } #payslipModal { position: absolute !important; inset: 0 !important; background: #fff !important; align-items: flex-start !important; } #payslipModal button { display: none !important; } }</style></head><body><div id="lockScreen"><div class="lock-card"><h2 style="margin:0 0 6px 0;color:#f97316;font-size:1.2rem">GARMENTSPRO 2026 CLOUD</h2><div id="licenseBox"><div style="font-size:.78rem;color:#94a3b8">Device ID (Ipadala sa developer):</div><div class="mach-box" id="machIdDisplay">LOADING...</div><input type="text" id="licenseInput" placeholder="XXXX-XXXX-XXXX-XXXX" value="" style="text-align:center;font-family:monospace;font-weight:bold;text-transform:uppercase"></div><div style="text-align:left;margin-top:8px;border-top:1px solid #334155;padding-top:10px"><label style="color:#cbd5e1">Username</label><input type="text" id="loginUser" placeholder="Ilagay ang Username (Default Boss: boss)" value="" autocomplete="off"><label style="color:#cbd5e1">Password</label><input type="password" id="loginPass" placeholder="Ilagay ang Password (Default Boss: 1234)" value="" ></div><button class="btn" onclick="enterCloudApp()">LOGIN</button><div id="lockErr" style="color:#f87171;font-size:.82rem;margin-top:8px;font-weight:bold"></div></div></div><header><div><h1 id="headerShopName">GARMENTSPRO CLOUD</h1><div class="sync-pill" id="syncStatus">Connecting...</div></div><div style="text-align:right"><span id="roleBadge" class="badge-staff">STAFF</span><br><a href="#" onclick="logoutApp()" style="color:#93c5fd;font-size:.72rem;text-decoration:underline">Logout</a></div></header><div class="nav-tabs"><button class="tab-btn active" onclick="openTab('tela',this)">1. TELA</button><button class="tab-btn" onclick="openTab('costing',this)">2. COSTING</button><button class="tab-btn" onclick="openTab('shop',this)">3. SHOP</button><button class="tab-btn boss-only" onclick="openTab('stocks',this)">4. STOCKS</button><button class="tab-btn boss-only" onclick="openTab('audit',this)">5. BANGGAAN</button></div><div class="container"><div id="tela" class="section active"><div class="card"><h2>Timbangan ng Tela (IN / OUT)</h2><div class="grid-2"><div><label>Galaw ng Tela</label><select id="telaType" onchange="toggleTelaMode()"><option value="IN">TELA IN (Stock / Roll)</option><option value="OUT">TELA OUT (Pinutol / Tabas)</option></select></div><div><label>Petsa (Automatic)</label><input type="date" id="telaDate" placeholder="" value="" ></div></div><div class="grid-2"><div><label>Kilo (kg) - Pwede multiple (hal: 15.2, 14.8)</label><input type="text" id="telaKilo" placeholder="Hal: 15.20" value="" ></div><div id="telaPcsDiv" style="display:none"><label>Ilang PCS ang Natabas? (Optional)</label><input type="number" id="telaPcs" placeholder="Hal: 120" value="" ></div></div><button class="btn btn-accent" onclick="saveTela()">Save Timbang sa Cloud</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0;border:none;padding:0">Tela Live Summary</h2><div style="display:flex;gap:6px;align-items:center"><input type="month" id="telaMonthFilter" placeholder="" value="" onchange="renderAll()" style="margin:0;padding:4px;font-size:.75rem;width:auto"><button class="btn btn-sm" style="background:#0f766e" onclick="exportTelaCSV()">Excel/CSV</button></div></div><div class="grid-4"><div class="stat-box green"><small>TOTAL TELA IN</small><div class="val" id="telaTotalInKg">0.00 kg</div></div><div class="stat-box red"><small>TOTAL TELA OUT</small><div class="val" id="telaTotalOutKg">0.00 kg</div></div><div class="stat-box"><small>REMAINING STOCK</small><div class="val" id="telaRemKg">0.00 kg</div></div><div class="stat-box orange boss-only"><small>STOCK VALUE</small><div class="val" id="telaRemPrice">₱0.00</div></div></div><div class="boss-only" style="margin-top:10px;display:flex;gap:8px;align-items:center"><label style="margin:0;white-space:nowrap">Tela Price/kg (₱):</label><input type="number" id="telaPrice" placeholder="" value="" step="0.01" style="margin:0;width:100px" onchange="updateTelaPriceQuick()"><button class="btn btn-sm" style="background:#dc2626;margin-left:auto" onclick="archiveAndClearTela()">Archive & Reset</button></div></div><div class="grid-2"><div class="card"><h2>TELA IN (Rolls)</h2><div class="table-wrap"><table><thead><tr><th>Kilo</th><th>Petsa/Oras</th><th>By</th><th>Act</th></tr></thead><tbody id="telaInBody"></tbody></table></div></div><div class="card"><h2>TELA OUT (Tabas)</h2><div class="table-wrap"><table><thead><tr><th>Kilo</th><th>PCS</th><th>Petsa/Oras</th><th>By</th><th>Act</th></tr></thead><tbody id="telaOutBody"></tbody></table></div></div></div></div><div id="costing" class="section"><div class="card boss-only"><h2>Encode Pasahod at Production (Boss Only)</h2><div class="grid-2"><div><label>Pangalan ng Mananahi (Tugma sa Username)</label><input type="text" id="costWorker" placeholder="Hal: JUAN" value="" ></div><div><label>Petsa</label><input type="date" id="costDate" placeholder="" value="" ></div></div><div class="grid-2"><div><label>Tela Used (kg)</label><input type="number" id="costClothKg" placeholder="" value="0" step="0.01" oninput="calcCosting()"></div><div><label>Tela Rate / kg (₱)</label><input type="number" id="costClothRate" placeholder="" value="220" step="0.01" oninput="calcCosting()"></div></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>PCS</th><th>Rate</th><th>Sahod</th><th>Sales Value</th></tr></thead><tbody id="costingItemsBody"></tbody></table></div><div class="grid-4" style="margin-top:10px"><div class="stat-box"><small>TOTAL PCS</small><div class="val" id="cTotalPcs">0</div></div><div class="stat-box orange"><small>TOTAL SAHOD</small><div class="val" id="cTotalLabor">₱0.00</div></div><div class="stat-box"><small>GROSS SALES</small><div class="val" id="cGrossSales">₱0.00</div></div><div class="stat-box green"><small>NET INCOME</small><div class="val" id="cNetProfit">₱0.00</div></div></div><button class="btn" style="margin-top:12px" onclick="saveCosting()">Save Pasahod & Add to Stocks</button></div><div class="card"><h2>Pasahod History & Resibo / Payslip</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Mananahi</th><th>PCS</th><th>Sahod</th><th>Profit (Boss)</th><th>Action</th></tr></thead><tbody id="costingHistoryBody"></tbody></table></div></div></div><div id="shop" class="section"><div class="card"><h2>Shop Computation (Palabas Dozen / Pabalik Piece)</h2><div class="grid-2"><div><label>Date</label><input type="date" id="shopDate" placeholder="" value="" ></div><div><label>Bantay / Seller</label><input type="text" id="shopSeller" placeholder="Pangalan" value="" ></div></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Palabas Qty</th><th>Palabas Price</th><th>Palabas Total</th><th>Pabalik Qty</th><th>Pabalik Price</th><th>Pabalik Total</th></tr></thead><tbody id="shopItemsBody"></tbody></table></div><div style="margin-top:12px"><label>CASH ONHAND (₱)</label><input type="number" id="shopCashOnhand" placeholder="" value="0" step="0.01" oninput="calcShop()" style="font-size:1.15rem;font-weight:bold"></div><div class="grid-4" style="margin-top:12px"><div class="stat-box"><small>ITEM PALABAS TOTAL</small><div class="val" id="sPalabasTotal">₱0.00</div></div><div class="stat-box green"><small>ITEM PABALIK TOTAL</small><div class="val" id="sPabalikTotal">₱0.00</div></div><div class="stat-box orange"><small>TOTAL BENTA (Pabalik + Cash)</small><div class="val" id="sTotalBenta">₱0.00</div></div><div class="stat-box" id="varianceBox"><small>OVER ALL TOTAL (Benta - Palabas)</small><div class="val" id="sVariance">₱0.00</div></div></div><button class="btn" style="margin-top:14px" onclick="saveShop()">Save Shop Computation</button></div><div class="card"><h2>Shop Remittance History</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Seller</th><th>Palabas</th><th>Pabalik</th><th>Benta</th><th>Cash</th><th>Status</th></tr></thead><tbody id="shopHistoryBody"></tbody></table></div></div></div><div id="stocks" class="section"><div class="card"><h2>Manage Accounts (Boss & Tauhan Username/Password)</h2><div class="grid-2"><div><label>New Staff Username</label><input type="text" id="newStaffUser" placeholder="Hal: juan" value="" ></div><div><label>Password</label><input type="text" id="newStaffPass" placeholder="Hal: 1234" value="" ></div></div><button class="btn btn-accent btn-sm" onclick="addStaffAccount()">+ Add Tauhan Account</button><div style="margin-top:10px"><div class="table-wrap"><table><thead><tr><th>Username</th><th>Password</th><th>Role</th><th>Action</th></tr></thead><tbody id="accountsTableBody"></tbody></table></div></div></div><div class="card"><h2>Shop Settings</h2><div class="grid-2"><div><label>Shop Name</label><input type="text" id="setShopName" placeholder="GARMENTSPRO SHOP" value="" ></div><div><label>Default Tela Price / kg (₱)</label><input type="number" id="setTelaPrice" placeholder="" value="220" step="0.01"></div></div><div style="display:flex;gap:8px"><button class="btn btn-sm" onclick="saveGeneralSettings()">Save Settings</button><button class="btn btn-sm" style="background:#475569" onclick="downloadCloudBackup()">Backup JSON</button></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0;border:none;padding:0">Live Stocks & Item Prices</h2><button class="btn btn-sm" style="background:#7c3aed" onclick="resetShopItemsPreset()">Load 9 Shop Items Preset</button></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Palabas (Doz)</th><th>Pabalik (Pc)</th><th>Labor</th><th>Stock</th><th>Act</th></tr></thead><tbody id="settingsItemsBody"></tbody></table></div><div style="margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px"><label>Add Custom Item</label><div class="grid-4"><input type="text" id="newItemName" placeholder="Item Name" value="" ><input type="number" id="newItemPrice" placeholder="Palabas Price (Doz)" value="" step="0.01"><input type="number" id="newItemLabor" placeholder="Labor Rate" value="" step="0.01"><input type="number" id="newItemStock" placeholder="Initial Stock" value="" ></div><button class="btn btn-accent btn-sm" onclick="addNewItem()">+ Add Item</button></div></div></div><div id="audit" class="section"><div class="card"><h2>1. Daily Tela Discrepancy Check (Boss vs. Tauhan)</h2><div class="table-wrap"><table><thead><tr><th>Date / Type</th><th>Timbang per User</th><th>Status</th></tr></thead><tbody id="telaAuditTableBody"></tbody></table></div></div><div class="card"><h2>2. Physical Stock Audit</h2><div class="table-wrap"><table><thead><tr><th>Item</th><th>System Stock</th><th>Actual Count</th><th>Diff</th></tr></thead><tbody id="auditTableBody"></tbody></table></div></div><div class="card"><h2>3. Shop Remittance Audit</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Seller</th><th>Total Benta</th><th>Cash</th><th>Status</th></tr></thead><tbody id="shopAuditBody"></tbody></table></div></div></div></div><div id="payslipModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.85);z-index:99999;justify-content:center;align-items:center;padding:16px"><div style="background:#fff;border-radius:12px;width:100%;max-width:380px;padding:18px"><div id="payslipCaptureArea" style="background:#fff;padding:16px;border:2px dashed #94a3b8;border-radius:8px;color:#0f172a"><div style="text-align:center;border-bottom:1px solid #cbd5e1;padding-bottom:8px;margin-bottom:10px"><strong id="psShopName" style="font-size:1.1rem;color:#1e3a8a;display:block">GARMENTSPRO SHOP</strong><small style="color:#64748b;font-weight:700">PAYSLIP / RESIBO NG SAHOD</small></div><div style="font-size:.85rem;margin-bottom:10px;line-height:1.5"><div><strong>Mananahi: </strong><span id="psWorker"></span></div><div><strong>Petsa: </strong><span id="psDate"></span></div><div><strong>Encoded By: </strong><span id="psBy"></span></div></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>PCS</th><th>Amount</th></tr></thead><tbody id="psItemsBody"></tbody></table></div><div style="border-top:2px solid #0f172a;padding-top:8px;display:flex;justify-content:space-between;align-items:center;margin-top:8px"><strong>TOTAL SAHOD:</strong><strong id="psTotalSahod" style="font-size:1.25rem;color:#16a34a">₱0.00</strong></div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-sm" style="flex:1;background:#1e3a8a" onclick="printPayslip()">Print Resibo</button><button class="btn btn-sm" style="flex:1;background:#16a34a" onclick="downloadPayslipImg()">Save Image</button><button class="btn btn-sm" style="flex:1;background:#475569" onclick="closePayslip()">Close</button></div></div></div><script>
+const DB_URL = "https://" + "garmentspro-jonah-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+
+
+
+const SECRET_SALT = "GP2026_DAVON_SECRET_KEY_9981";
+const MAIN_SHOP_ID = "MAIN_SHOP_01";
+const today = new Date().toISOString().split('T')[0];
+
+const DEFAULT_ITEMS = [
+  {id:1, name:"Small", sell_price:260.00, pabalik_price:21.66, labor_rate:6.00, stock_qty:0},
+  {id:2, name:"Medium", sell_price:320.00, pabalik_price:26.66, labor_rate:7.00, stock_qty:0},
+  {id:3, name:"Large", sell_price:380.00, pabalik_price:31.66, labor_rate:8.00, stock_qty:0},
+  {id:4, name:"Extra Large", sell_price:440.00, pabalik_price:36.66, labor_rate:9.00, stock_qty:0},
+  {id:5, name:"Terno Small", sell_price:560.00, pabalik_price:46.66, labor_rate:12.00, stock_qty:0},
+  {id:6, name:"Terno Medium", sell_price:620.00, pabalik_price:51.66, labor_rate:13.00, stock_qty:0},
+  {id:7, name:"Terno Large", sell_price:680.00, pabalik_price:56.66, labor_rate:14.00, stock_qty:0},
+  {id:8, name:"#2", sell_price:240.00, pabalik_price:20.00, labor_rate:6.00, stock_qty:0},
+  {id:9, name:"#4", sell_price:500.00, pabalik_price:41.66, labor_rate:10.00, stock_qty:0}
+];
+
+let cloudDB = {
+  settings: { shop_name: "GARMENTSPRO SHOP", boss_pin: "1234", tela_price_per_kg: 220 },
+  accounts: [ { username: "boss", password: "1234", role: "BOSS" } ],
+  items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
+  tela_logs: [],
+  costing_logs: [],
+  shop_logs: []
+};
+
+let session = null;
+const fmt = n => '₱' + Number(n || 0).toLocaleString('en-PH', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+function getDeviceID() {
+  let id = localStorage.getItem('gp2026_dev_id');
+  if (!id) {
+    id = Array.from({length:12}, () => Math.floor(Math.random()*16).toString(16)).join('').toUpperCase();
+    localStorage.setItem('gp2026_dev_id', id);
+  }
+  return id;
+}
+
+function expectedKey(devId) {
+  const str = devId.trim().toUpperCase() + "|" + SECRET_SALT;
+  let h1 = 0x811c9dc5, h2 = 0x1b873593, h3 = 0x85ebca6b, h4 = 0xc2b2ae35;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+    h2 = Math.imul(h2 + c, 2246822519) >>> 0;
+    h3 = Math.imul(h3 ^ (c * 13), 3266489917) >>> 0;
+    h4 = Math.imul(h4 + (c * 31), 668265263) >>> 0;
+  }
+  const hex = h1.toString(16).padStart(8,'0') + h2.toString(16).padStart(8,'0') + h3.toString(16).padStart(8,'0') + h4.toString(16).padStart(8,'0');
+  const raw = hex.toUpperCase();
+  return raw.slice(0,4) + "-" + raw.slice(4,8) + "-" + raw.slice(8,12) + "-" + raw.slice(12,16);
+}
+
+function initLockScreen() {
+  const did = getDeviceID();
+  document.getElementById('machIdDisplay').innerText = did;
+  const savedKey = localStorage.getItem('gp2026_key');
+  if (savedKey && savedKey === expectedKey(did)) {
+    document.getElementById('licenseBox').style.display = 'none';
+  }
+  const savedSess = localStorage.getItem('gp2026_session');
+  if (savedSess && savedKey === expectedKey(did)) {
+    session = JSON.parse(savedSess);
+    document.getElementById('lockScreen').style.display = 'none';
+    applyRoleUI();
+    pullFromCloud();
+  }
+}
+
+function logoutApp() {
+  localStorage.removeItem('gp2026_session');
+  location.reload();
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function applyRoleUI() {
+  document.getElementById('roleBadge').innerText = session.role + ': ' + session.userName;
+  if (session.role === 'BOSS') {
+    document.querySelectorAll('.boss-only').forEach(el => el.style.display = '');
+  } else {
+    document.querySelectorAll('.boss-only').forEach(el => el.style.display = 'none');
+  }
+}
+
+async function enterCloudApp() {
+  const did = getDeviceID();
+  let savedKey = localStorage.getItem('gp2026_key');
+  if (!savedKey || savedKey !== expectedKey(did)) {
+    const inp = document.getElementById('licenseInput').value.trim().toUpperCase();
+    if (inp !== expectedKey(did)) {
+      document.getElementById('lockErr').innerText = "Invalid Activation Key!";
+      return;
+    }
+    localStorage.setItem('gp2026_key', inp);
+  }
+
+  const u = document.getElementById('loginUser').value.trim().toLowerCase();
+  const p = document.getElementById('loginPass').value.trim();
+  if (!u || !p) { document.getElementById('lockErr').innerText = "Ilagay ang Username at Password."; return; }
+
+  document.getElementById('lockErr').innerText = "Logging in...";
+  try {
+    const res = await fetch(DB_URL + '/shops/' + MAIN_SHOP_ID + '.json');
+    const remote = await res.json();
+    if (remote && remote.settings) {
+      cloudDB = Object.assign(cloudDB, remote);
+      cloudDB.accounts = remote.accounts || [{ username: "boss", password: "1234", role: "BOSS" }];
+      cloudDB.items = remote.items || JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+      cloudDB.tela_logs = remote.tela_logs || [];
+      cloudDB.costing_logs = remote.costing_logs || [];
+      cloudDB.shop_logs = remote.shop_logs || [];
+    }
+    if (!cloudDB.accounts || cloudDB.accounts.length === 0) {
+      cloudDB.accounts = [{ username: "boss", password: "1234", role: "BOSS" }];
+      await pushToCloud();
+    }
+
+    const acc = cloudDB.accounts.find(a => a.username.trim().toLowerCase() === u && a.password === p);
+    if (!acc) {
+      document.getElementById('lockErr').innerText = "Maling Username o Password!";
+      return;
+    }
+
+    session = { shopCode: MAIN_SHOP_ID, role: acc.role, userName: acc.username.toUpperCase() };
+    localStorage.setItem('gp2026_session', JSON.stringify(session));
+    document.getElementById('lockScreen').style.display = 'none';
+    applyRoleUI();
+    renderAll();
+    document.getElementById('syncStatus').innerText = 'Live Synced • ' + session.userName;
+  } catch (e) {
+    document.getElementById('lockErr').innerText = "Connection error. Check internet/data.";
+  }
+}
+
+async function pushToCloud() {
+  document.getElementById('syncStatus').innerText = "Syncing to Cloud...";
+  await fetch(DB_URL + '/shops/' + MAIN_SHOP_ID + '.json', {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(cloudDB)
+  });
+  document.getElementById('syncStatus').innerText = 'Live Synced • ' + (session ? session.userName : '');
+}
+
+async function pullFromCloud() {
+  if (!session) return;
+  try {
+    const res = await fetch(DB_URL + '/shops/' + MAIN_SHOP_ID + '.json');
+    const remote = await res.json();
+    if (remote && remote.settings) {
+      cloudDB = Object.assign(cloudDB, remote);
+      cloudDB.accounts = remote.accounts || [{ username: "boss", password: "1234", role: "BOSS" }];
+      cloudDB.items = remote.items || JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+      cloudDB.tela_logs = remote.tela_logs || [];
+      cloudDB.costing_logs = remote.costing_logs || [];
+      cloudDB.shop_logs = remote.shop_logs || [];
+      renderAll();
+      document.getElementById('syncStatus').innerText = 'Live Synced • ' + session.userName;
+    }
+  } catch(e) {}
+}
+
+function toggleTelaMode() {
+  const tp = document.getElementById('telaType').value;
+  document.getElementById('telaPcsDiv').style.display = tp === 'OUT' ? 'block' : 'none';
+}
+
+async function updateTelaPriceQuick() {
+  const newP = parseFloat(document.getElementById('telaPrice').value || 0);
+  if (newP > 0) {
+    cloudDB.settings.tela_price_per_kg = newP;
+    await pushToCloud();
+    renderAll();
+  }
+}
+
+async function saveTela() {
+  const tp = document.getElementById('telaType').value;
+  const raw = document.getElementById('telaKilo').value.trim();
+  const nums = raw ? raw.split(",").map(x => parseFloat(x)).filter(x => !isNaN(x) && x > 0) : [];
+  const pcsVal = parseInt(document.getElementById('telaPcs').value || 0);
+  const p = parseFloat(cloudDB.settings.tela_price_per_kg || 220);
+  const dt = document.getElementById('telaDate').value || today;
+  const tm = new Date().toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit'});
+
+  if (nums.length === 0 && (tp === 'IN' || pcsVal <= 0)) {
+    return alert("Ilagay ang natimbang na kilo (hal: 15.20).");
+  }
+  if (nums.length > 0) {
+    nums.forEach((k, idx) => {
+      cloudDB.tela_logs.push({
+        date: dt, time: tm, role: session.role, by: session.userName,
+        type: tp, kilo: k, pcs: (idx === 0 && tp === 'OUT') ? pcsVal : 0, price: p, total: k * p
+      });
+    });
+  } else {
+    cloudDB.tela_logs.push({
+      date: dt, time: tm, role: session.role, by: session.userName,
+      type: 'OUT', kilo: 0, pcs: pcsVal, price: p, total: 0
+    });
+  }
+  await pushToCloud();
+  document.getElementById('telaKilo').value = '';
+  document.getElementById('telaPcs').value = '';
+  alert("Na-save na ang timbang!");
+  renderAll();
+}
+
+async function deleteTelaLog(idx) {
+  if (!confirm("Burahin ang timbang na ito?")) return;
+  cloudDB.tela_logs.splice(idx, 1);
+  await pushToCloud();
+  renderAll();
+}
+
+function exportTelaCSV() {
+  const nl = String.fromCharCode(10);
+  let csv = "Type,Kilo,PCS,Date,Time,By,Price,Total" + nl;
+  cloudDB.tela_logs.forEach(t => {
+    csv += [t.type, t.kilo||0, t.pcs||0, t.date, t.time||'', t.by||'', t.price||0, t.total||0].join(',') + nl;
+  });
+  const blob = new Blob([csv], {type: 'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Tela_Inventory_' + today + '.csv';
+  a.click();
+}
+
+function calcCosting() {
+  let tp = 0, tl = 0, gs = 0;
+  cloudDB.items.forEach(it => {
+    const inp = document.querySelector('.cost-qty[data-id="' + it.id + '"]');
+    const q = parseInt(inp ? inp.value || 0 : 0);
+    const l = q * it.labor_rate;
+    const unitSell = it.pabalik_price !== undefined ? it.pabalik_price : parseFloat((it.sell_price / 12).toFixed(2));
+    const s = q * unitSell;
+    if (document.getElementById('c-l-' + it.id)) document.getElementById('c-l-' + it.id).innerText = fmt(l);
+    if (document.getElementById('c-s-' + it.id)) document.getElementById('c-s-' + it.id).innerText = fmt(s);
+    tp += q; tl += l; gs += s;
+  });
+  const ck = parseFloat(document.getElementById('costClothKg')?.value || 0);
+  const cr = parseFloat(document.getElementById('costClothRate')?.value || 0);
+  document.getElementById('cTotalPcs').innerText = tp;
+  document.getElementById('cTotalLabor').innerText = fmt(tl);
+  document.getElementById('cGrossSales').innerText = fmt(gs);
+  document.getElementById('cNetProfit').innerText = fmt(gs - (ck * cr) - tl);
+}
+
+async function saveCosting() {
+  const w = document.getElementById('costWorker').value.trim();
+  if (!w) return alert("Ilagay ang pangalan ng mananahi.");
+  let tp = 0, tl = 0, gs = 0, any = false, breakdown = [];
+  document.querySelectorAll('.cost-qty').forEach(inp => {
+    const id = parseInt(inp.dataset.id), q = parseInt(inp.value || 0);
+    if (q > 0) {
+      any = true;
+      const it = cloudDB.items.find(x => x.id === id);
+      it.stock_qty = (it.stock_qty || 0) + q;
+      const subL = q * it.labor_rate;
+      const unitSell = it.pabalik_price !== undefined ? it.pabalik_price : parseFloat((it.sell_price / 12).toFixed(2));
+      tp += q; tl += subL; gs += q * unitSell;
+      breakdown.push({ name: it.name, qty: q, rate: it.labor_rate, total: subL });
+    }
+  });
+  if (!any) return alert("Maglagay ng produced item.");
+  const ck = parseFloat(document.getElementById('costClothKg')?.value || 0);
+  const cr = parseFloat(document.getElementById('costClothRate')?.value || 0);
+  cloudDB.costing_logs.push({ date: document.getElementById('costDate').value || today, role: session.role, by: session.userName, worker: w, pcs: tp, labor: tl, profit: gs - (ck * cr) - tl, breakdown: breakdown });
+  await pushToCloud();
+  alert("Na-save na sa Cloud!");
+  document.getElementById('costWorker').value = '';
+  document.getElementById('costClothKg').value = '0';
+  renderAll();
+}
+
+function calcShop() {
+  let pt = 0, bt = 0;
+  cloudDB.items.forEach(it => {
+    const oInp = document.querySelector('.s-out[data-id="' + it.id + '"]');
+    const nInp = document.querySelector('.s-in[data-id="' + it.id + '"]');
+    const o = parseInt(oInp ? oInp.value || 0 : 0);
+    const n = parseInt(nInp ? nInp.value || 0 : 0);
+    const pabP = it.pabalik_price !== undefined ? it.pabalik_price : parseFloat((it.sell_price / 12).toFixed(2));
+    const pRow = o * it.sell_price;
+    const bRow = n * pabP;
+    if (document.getElementById('s-ptot-' + it.id)) {
+      document.getElementById('s-ptot-' + it.id).innerText = fmt(pRow);
+      document.getElementById('s-btot-' + it.id).innerText = fmt(bRow);
+    }
+    pt += pRow; bt += bRow;
+  });
+  const c = parseFloat(document.getElementById('shopCashOnhand').value || 0);
+  const tb = bt + c;
+  const v = tb - pt;
+  document.getElementById('sPalabasTotal').innerText = fmt(pt);
+  document.getElementById('sPabalikTotal').innerText = fmt(bt);
+  document.getElementById('sTotalBenta').innerText = fmt(tb);
+  const ve = document.getElementById('sVariance'), vb = document.getElementById('varianceBox');
+  vb.className = 'stat-box';
+  if (v < 0) { ve.innerText = fmt(v) + ' (SHORT)'; vb.classList.add('red'); }
+  else if (v > 0) { ve.innerText = '+' + fmt(v) + ' (OVER)'; vb.classList.add('green'); }
+  else { ve.innerText = '₱0.00 (EXACT)'; }
+}
+
+async function saveShop() {
+  const s = document.getElementById('shopSeller').value.trim() || session.userName;
+  let pt = 0, bt = 0, any = false;
+  cloudDB.items.forEach(it => {
+    const oInp = document.querySelector('.s-out[data-id="' + it.id + '"]');
+    const nInp = document.querySelector('.s-in[data-id="' + it.id + '"]');
+    const o = parseInt(oInp ? oInp.value || 0 : 0);
+    const n = parseInt(nInp ? nInp.value || 0 : 0);
+    const pabP = it.pabalik_price !== undefined ? it.pabalik_price : parseFloat((it.sell_price / 12).toFixed(2));
+    if (o > 0 || n > 0) {
+      any = true;
+      pt += o * it.sell_price;
+      bt += n * pabP;
+    }
+  });
+  if (!any) return alert("Maglagay ng Palabas o Pabalik.");
+  const c = parseFloat(document.getElementById('shopCashOnhand').value || 0);
+  const tb = bt + c;
+  const v = tb - pt;
+  cloudDB.shop_logs.push({ date: document.getElementById('shopDate').value || today, role: session.role, seller: s, palabas: pt, pabalik: bt, benta: tb, cash: c, variance: v });
+  await pushToCloud();
+  alert("Na-save na sa Cloud!");
+  document.getElementById('shopCashOnhand').value = '0';
+  renderAll();
+}
+
+async function updateItem(id) {
+  const it = cloudDB.items.find(x => x.id === id);
+  it.name = document.getElementById('en-' + id).value.trim() || it.name;
+  it.sell_price = parseFloat(document.getElementById('ep-' + id).value || 0);
+  it.pabalik_price = parseFloat(document.getElementById('epab-' + id).value || 0);
+  it.labor_rate = parseFloat(document.getElementById('el-' + id).value || 0);
+  it.stock_qty = parseInt(document.getElementById('es-' + id).value || 0);
+  await pushToCloud();
+  alert("Item Updated sa Cloud!");
+  renderAll();
+}
+
+async function resetShopItemsPreset() {
+  if (!confirm("I-load ang 9 Shop Preset Items?")) return;
+  cloudDB.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+  await pushToCloud();
+  renderAll();
+}
+
+async function addNewItem() {
+  const n = document.getElementById('newItemName').value.trim();
+  const p = parseFloat(document.getElementById('newItemPrice').value || 0);
+  const l = parseFloat(document.getElementById('newItemLabor').value || 0);
+  const st = parseInt(document.getElementById('newItemStock').value || 0);
+  if (!n) return alert("Ilagay ang Item Name.");
+  const maxId = cloudDB.items.reduce((m, x) => Math.max(m, x.id), 0);
+  cloudDB.items.push({ id: maxId + 1, name: n, sell_price: p, pabalik_price: parseFloat((p/12).toFixed(2)), labor_rate: l, stock_qty: st });
+  await pushToCloud();
+  document.getElementById('newItemName').value = '';
+  document.getElementById('newItemPrice').value = '';
+  document.getElementById('newItemLabor').value = '';
+  document.getElementById('newItemStock').value = '';
+  renderAll();
+}
+
+async function deleteItem(id) {
+  if (!confirm("Burahin ang item na ito?")) return;
+  cloudDB.items = cloudDB.items.filter(x => x.id !== id);
+  await pushToCloud();
+  renderAll();
+}
+
+async function saveGeneralSettings() {
+  cloudDB.settings.shop_name = document.getElementById('setShopName').value.trim() || "GARMENTSPRO SHOP";
+  cloudDB.settings.tela_price_per_kg = parseFloat(document.getElementById('setTelaPrice').value || 220);
+  await pushToCloud();
+  alert("Cloud Settings Saved!");
+  renderAll();
+}
+
+function downloadCloudBackup() {
+  const blob = new Blob([JSON.stringify(cloudDB, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'GarmentsPro_Cloud_Backup_' + today + '.json';
+  a.click();
+}
+
+async function archiveAndClearTela() {
+  if (!confirm("Sigurado ka ba? Ido-download muna ang Excel/CSV archive bago linisin ang Tela sheet.")) return;
+  exportTelaCSV();
+  cloudDB.tela_logs = [];
+  await pushToCloud();
+  alert("Na-archive na sa CSV at malinis na ang Tela sheet!");
+  renderAll();
+}
+
+
+function mk(tag, props, children) {
+  const e = document.createElement(tag);
+  if (props) Object.assign(e, props);
+  if (children) {
+    (Array.isArray(children) ? children : [children]).forEach(c => {
+      if (typeof c === 'string' || typeof c === 'number') e.appendChild(document.createTextNode(c));
+      else if (c) e.appendChild(c);
+    });
+  }
+  return e;
+}
+
+function renderAccounts() {
+  const tbody = document.getElementById('accountsTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  const list = cloudDB.accounts || [{ username: "boss", password: "1234", role: "BOSS" }];
+  list.forEach((a, idx) => {
+    const inp = mk('input', { type: 'text', id: 'acc-p-' + idx, value: a.password, className: 'num-input' });
+    inp.style.width = '90px';
+    const badge = mk('span', { className: a.role === 'BOSS' ? 'badge-boss' : 'badge-staff', innerText: a.role });
+    const saveBtn = mk('button', { className: 'btn btn-sm', innerText: 'Save', onclick: () => updateAccountPass(idx) });
+    const actTd = mk('td', {}, [saveBtn]);
+    actTd.style.whiteSpace = 'nowrap';
+    if (a.role !== 'BOSS') {
+      actTd.appendChild(document.createTextNode(' '));
+      const delBtn = mk('button', { className: 'btn btn-sm', innerText: 'X', onclick: () => deleteStaffAccount(idx) });
+      delBtn.style.background = '#dc2626';
+      actTd.appendChild(delBtn);
+    }
+    tbody.appendChild(mk('tr', {}, [
+      mk('td', {}, [mk('strong', { innerText: a.username })]),
+      mk('td', {}, [inp]),
+      mk('td', {}, [badge]),
+      actTd
+    ]));
+  });
+}
+
+async function addStaffAccount() {
+  const u = document.getElementById('newStaffUser').value.trim().toLowerCase();
+  const p = document.getElementById('newStaffPass').value.trim();
+  if (!u || !p) return alert("Ilagay ang Username at Password ng tauhan.");
+  if (!cloudDB.accounts) cloudDB.accounts = [{ username: "boss", password: "1234", role: "BOSS" }];
+  if (cloudDB.accounts.some(a => a.username.toLowerCase() === u)) return alert("May ganyan nang Username!");
+  cloudDB.accounts.push({ username: u, password: p, role: "STAFF" });
+  await pushToCloud();
+  document.getElementById('newStaffUser').value = '';
+  document.getElementById('newStaffPass').value = '';
+  alert('Naidagdag na ang account ni ' + u + '!');
+  renderAccounts();
+}
+
+async function updateAccountPass(idx) {
+  const newP = document.getElementById('acc-p-' + idx).value.trim();
+  if (!newP) return alert("Hindi pwedeng bakante ang password.");
+  cloudDB.accounts[idx].password = newP;
+  await pushToCloud();
+  alert("Updated na ang Password!");
+  renderAccounts();
+}
+
+async function deleteStaffAccount(idx) {
+  if (!confirm("Burahin ang tauhan account na ito?")) return;
+  cloudDB.accounts.splice(idx, 1);
+  await pushToCloud();
+  renderAccounts();
+}
+
+function renderAudit() {
+  const tbody = document.getElementById('telaAuditTableBody');
+  if (tbody) {
+    tbody.innerHTML = '';
+    const groups = {};
+    cloudDB.tela_logs.forEach(t => {
+      const key = t.date + '__' + t.type;
+      if (!groups[key]) groups[key] = { date: t.date, type: t.type, users: {} };
+      const user = (t.by || 'Unknown').trim();
+      groups[key].users[user] = (groups[key].users[user] || 0) + parseFloat(t.kilo || 0);
+    });
+    const keys = Object.keys(groups).sort().reverse();
+    if (keys.length === 0) {
+      const td = mk('td', { colSpan: 3, innerText: 'Wala pang Tela record.' });
+      td.style.textAlign = 'center'; td.style.color = '#64748b';
+      tbody.appendChild(mk('tr', {}, [td]));
+    } else {
+      keys.forEach(k => {
+        const g = groups[k], names = Object.keys(g.users);
+        const userTd = mk('td', {});
+        names.forEach((n, i) => {
+          if (i > 0) userTd.appendChild(mk('br'));
+          userTd.appendChild(mk('strong', { innerText: n + ': ' }));
+          userTd.appendChild(document.createTextNode(g.users[n].toFixed(2) + ' kg'));
+        });
+        let stText = 'Waiting for 2nd Tauhan', stColor = '#d97706';
+        if (names.length >= 2) {
+          const vals = names.map(n => g.users[n]);
+          const diff = Math.max(...vals) - Math.min(...vals);
+          if (diff < 0.01) { stText = 'MATCH (TUGMA)'; stColor = '#16a34a'; }
+          else { stText = 'DISCREPANCY (' + diff.toFixed(2) + ' kg)'; stColor = '#dc2626'; }
+        }
+        const stTd = mk('td', { innerText: stText });
+        stTd.style.fontWeight = 'bold'; stTd.style.color = stColor;
+        tbody.appendChild(mk('tr', {}, [
+          mk('td', {}, [mk('strong', { innerText: g.date }), mk('br'), g.type]),
+          userTd,
+          stTd
+        ]));
+      });
+    }
+  }
+
+  const ab = document.getElementById('auditTableBody');
+  if (ab) {
+    const prevVals = {};
+    ab.querySelectorAll('.aud-act').forEach(i => prevVals[i.dataset.id] = i.value);
+    ab.innerHTML = '';
+    cloudDB.items.forEach(it => {
+      const a = parseInt(prevVals[it.id] || 0);
+      const diff = a - (it.stock_qty || 0);
+      const inp = mk('input', { type: 'number', min: 0, value: a, className: 'num-input aud-act', oninput: () => renderAudit() });
+      inp.dataset.id = it.id;
+      const diffTd = mk('td', { innerText: diff === 0 ? 'TUGMA' : ((diff > 0 ? '+' : '') + diff) });
+      diffTd.style.fontWeight = 'bold'; diffTd.style.color = diff === 0 ? '#16a34a' : '#dc2626';
+      ab.appendChild(mk('tr', {}, [
+        mk('td', {}, [mk('strong', { innerText: it.name })]),
+        mk('td', {}, [String(it.stock_qty || 0)]),
+        mk('td', {}, [inp]),
+        diffTd
+      ]));
+    });
+  }
+
+  const sb = document.getElementById('shopAuditBody');
+  if (sb) {
+    sb.innerHTML = '';
+    cloudDB.shop_logs.slice().reverse().forEach(s => {
+      const vTd = mk('td', { innerText: s.variance === 0 ? 'EXACT' : fmt(s.variance) });
+      vTd.style.fontWeight = 'bold'; vTd.style.color = s.variance < 0 ? '#dc2626' : '#16a34a';
+      sb.appendChild(mk('tr', {}, [
+        mk('td', {}, [s.date]),
+        mk('td', {}, [mk('strong', { innerText: s.seller })]),
+        mk('td', {}, [fmt(s.benta)]),
+        mk('td', {}, [fmt(s.cash)]),
+        vTd
+      ]));
+    });
+  }
+}
+
+function renderAll() {
+  const isBoss = session && session.role === 'BOSS';
+  document.getElementById('headerShopName').innerText = cloudDB.settings.shop_name || "GARMENTSPRO CLOUD";
+  if (document.getElementById('telaPrice')) document.getElementById('telaPrice').value = cloudDB.settings.tela_price_per_kg || 220;
+  if (document.getElementById('costClothRate')) document.getElementById('costClothRate').value = cloudDB.settings.tela_price_per_kg || 220;
+  if (document.getElementById('setShopName')) document.getElementById('setShopName').value = cloudDB.settings.shop_name || "GARMENTSPRO SHOP";
+  if (document.getElementById('setTelaPrice')) document.getElementById('setTelaPrice').value = cloudDB.settings.tela_price_per_kg || 220;
+
+  if (!document.getElementById('telaDate').value) document.getElementById('telaDate').value = today;
+  if (document.getElementById('costDate') && !document.getElementById('costDate').value) document.getElementById('costDate').value = today;
+  if (document.getElementById('shopDate') && !document.getElementById('shopDate').value) document.getElementById('shopDate').value = today;
+
+  const mFilter = document.getElementById('telaMonthFilter') ? document.getElementById('telaMonthFilter').value : '';
+  const visibleTela = mFilter ? cloudDB.tela_logs.filter(t => (t.date||'').startsWith(mFilter)) : cloudDB.tela_logs;
+  let inKg = 0, outKg = 0, outPcs = 0;
+  visibleTela.forEach(t => {
+    if(t.type==='IN') inKg += parseFloat(t.kilo||0);
+    else { outKg += parseFloat(t.kilo||0); outPcs += parseInt(t.pcs||0); }
+  });
+  let remKg = inKg - outKg;
+  document.getElementById('telaTotalInKg').innerText = inKg.toFixed(2) + ' kg';
+  document.getElementById('telaTotalOutKg').innerText = outPcs > 0 ? (outKg.toFixed(2) + ' kg (' + outPcs + ' pcs)') : (outKg.toFixed(2) + ' kg');
+  document.getElementById('telaRemKg').innerText = remKg.toFixed(2) + ' kg';
+  document.getElementById('telaRemPrice').innerText = fmt(remKg * (cloudDB.settings.tela_price_per_kg || 220));
+
+  const indexedLogs = cloudDB.tela_logs.map((t, idx) => Object.assign({}, t, {_idx: idx})).filter(t => !mFilter || (t.date||'').startsWith(mFilter)).reverse();
+  const inBody = document.getElementById('telaInBody');
+  inBody.innerHTML = '';
+  indexedLogs.filter(t => t.type === 'IN').forEach(t => {
+    const row = [
+      mk('td', {}, [mk('strong', { innerText: parseFloat(t.kilo).toFixed(2) })]),
+      mk('td', {}, [t.date, mk('br'), t.time || '']),
+      mk('td', {}, [mk('span', { className: t.role === 'BOSS' ? 'badge-boss' : 'badge-staff', innerText: t.by || '-' })])
+    ];
+    if (isBoss) {
+      const btn = mk('button', { className: 'btn btn-sm', innerText: 'X', onclick: () => deleteTelaLog(t._idx) });
+      btn.style.background = '#dc2626'; btn.style.padding = '3px 7px';
+      row.push(mk('td', {}, [btn]));
+    }
+    inBody.appendChild(mk('tr', {}, row));
+  });
+
+  const outBody = document.getElementById('telaOutBody');
+  outBody.innerHTML = '';
+  indexedLogs.filter(t => t.type === 'OUT').forEach(t => {
+    const row = [
+      mk('td', {}, [mk('strong', { innerText: parseFloat(t.kilo||0).toFixed(2) })]),
+      mk('td', {}, [t.pcs ? t.pcs + ' pcs' : '-']),
+      mk('td', {}, [t.date, mk('br'), t.time || '']),
+      mk('td', {}, [mk('span', { className: t.role === 'BOSS' ? 'badge-boss' : 'badge-staff', innerText: t.by || '-' })])
+    ];
+    if (isBoss) {
+      const btn = mk('button', { className: 'btn btn-sm', innerText: 'X', onclick: () => deleteTelaLog(t._idx) });
+      btn.style.background = '#dc2626'; btn.style.padding = '3px 7px';
+      row.push(mk('td', {}, [btn]));
+    }
+    outBody.appendChild(mk('tr', {}, row));
+  });
+
+  const cBody = document.getElementById('costingItemsBody');
+  cBody.innerHTML = '';
+  cloudDB.items.forEach(it => {
+    const qInp = mk('input', { type: 'number', min: 0, value: 0, className: 'num-input cost-qty', oninput: () => calcCosting() });
+    qInp.dataset.id = it.id;
+    cBody.appendChild(mk('tr', {}, [
+      mk('td', {}, [mk('strong', { innerText: it.name })]),
+      mk('td', {}, [qInp]),
+      mk('td', {}, [fmt(it.labor_rate)]),
+      mk('td', { id: 'c-l-' + it.id, innerText: '₱0' }),
+      mk('td', { id: 'c-s-' + it.id, innerText: '₱0' })
+    ]));
+  });
+  calcCosting();
+
+  const chBody = document.getElementById('costingHistoryBody');
+  chBody.innerHTML = '';
+  cloudDB.costing_logs.map((c, idx) => Object.assign({}, c, {_idx: idx}))
+    .filter(c => isBoss || (c.worker && session && c.worker.trim().toLowerCase() === session.userName.trim().toLowerCase()))
+    .reverse().forEach(c => {
+      const resBtn = mk('button', { className: 'btn btn-sm', innerText: 'Resibo', onclick: () => openPayslip(c._idx) });
+      resBtn.style.background = '#1e3a8a'; resBtn.style.padding = '4px 8px';
+      const actTd = mk('td', {}, [resBtn]);
+      if (isBoss) {
+        actTd.appendChild(document.createTextNode(' '));
+        const delBtn = mk('button', { className: 'btn btn-sm', innerText: 'X', onclick: () => deleteCostingLog(c._idx) });
+        delBtn.style.background = '#dc2626'; delBtn.style.padding = '4px 8px';
+        actTd.appendChild(delBtn);
+      }
+      const labTd = mk('td', { innerText: fmt(c.labor) }); labTd.style.color = '#ea580c'; labTd.style.fontWeight = 'bold';
+      const profTd = mk('td', { innerText: isBoss ? fmt(c.profit) : '-' }); profTd.style.color = '#16a34a'; profTd.style.fontWeight = 'bold';
+      chBody.appendChild(mk('tr', {}, [
+        mk('td', {}, [c.date]),
+        mk('td', {}, [mk('strong', { innerText: c.worker }), mk('br'), c.by || '-']),
+        mk('td', {}, [String(c.pcs)]),
+        labTd,
+        profTd,
+        actTd
+      ]));
+    });
+
+  const sBody = document.getElementById('shopItemsBody');
+  sBody.innerHTML = '';
+  cloudDB.items.forEach(it => {
+    const pabP = it.pabalik_price !== undefined ? it.pabalik_price : parseFloat((it.sell_price / 12).toFixed(2));
+    const oInp = mk('input', { type: 'number', min: 0, value: 0, className: 'num-input s-out', oninput: () => calcShop() });
+    oInp.dataset.id = it.id;
+    const nInp = mk('input', { type: 'number', min: 0, value: 0, className: 'num-input s-in', oninput: () => calcShop() });
+    nInp.dataset.id = it.id;
+    sBody.appendChild(mk('tr', {}, [
+      mk('td', {}, [mk('strong', { innerText: it.name })]),
+      mk('td', {}, [oInp]),
+      mk('td', {}, [fmt(it.sell_price)]),
+      mk('td', { id: 's-ptot-' + it.id, innerText: '₱0.00' }),
+      mk('td', {}, [nInp]),
+      mk('td', {}, [fmt(pabP)]),
+      mk('td', { id: 's-btot-' + it.id, innerText: '₱0.00' })
+    ]));
+  });
+  calcShop();
+
+  const shBody = document.getElementById('shopHistoryBody');
+  shBody.innerHTML = '';
+  cloudDB.shop_logs.slice().reverse().forEach(s => {
+    const stTd = mk('td', { innerText: s.variance === 0 ? 'EXACT' : fmt(s.variance) });
+    stTd.style.fontWeight = 'bold'; stTd.style.color = s.variance < 0 ? '#dc2626' : '#16a34a';
+    shBody.appendChild(mk('tr', {}, [
+      mk('td', {}, [s.date]),
+      mk('td', {}, [mk('span', { className: s.role === 'BOSS' ? 'badge-boss' : 'badge-staff', innerText: s.seller })]),
+      mk('td', {}, [fmt(s.palabas)]),
+      mk('td', {}, [fmt(s.pabalik)]),
+      mk('td', {}, [mk('strong', { innerText: fmt(s.benta) })]),
+      mk('td', {}, [fmt(s.cash)]),
+      stTd
+    ]));
+  });
+
+  const setBody = document.getElementById('settingsItemsBody');
+  setBody.innerHTML = '';
+  cloudDB.items.forEach(it => {
+    const pabP = it.pabalik_price !== undefined ? it.pabalik_price : parseFloat((it.sell_price / 12).toFixed(2));
+    const c1 = mk('input', { type: 'text', id: 'en-' + it.id, value: it.name });
+    c1.style.margin = '0'; c1.style.padding = '6px'; c1.style.minWidth = '110px';
+    const c2 = mk('input', { type: 'number', step: '0.01', id: 'ep-' + it.id, value: it.sell_price, className: 'num-input' });
+    const c3 = mk('input', { type: 'number', step: '0.01', id: 'epab-' + it.id, value: pabP, className: 'num-input' });
+    const c4 = mk('input', { type: 'number', step: '0.01', id: 'el-' + it.id, value: it.labor_rate, className: 'num-input' });
+    const c5 = mk('input', { type: 'number', id: 'es-' + it.id, value: it.stock_qty, className: 'num-input' });
+    const savBtn = mk('button', { className: 'btn btn-sm', innerText: 'Save', onclick: () => updateItem(it.id) });
+    const delBtn = mk('button', { className: 'btn btn-sm', innerText: 'X', onclick: () => deleteItem(it.id) });
+    delBtn.style.background = '#dc2626';
+    const actTd = mk('td', {}, [savBtn, document.createTextNode(' '), delBtn]);
+    actTd.style.whiteSpace = 'nowrap';
+    setBody.appendChild(mk('tr', {}, [
+      mk('td', {}, [c1]),
+      mk('td', {}, [c2]),
+      mk('td', {}, [c3]),
+      mk('td', {}, [c4]),
+      mk('td', {}, [c5]),
+      actTd
+    ]));
+  });
+
+  renderAudit();
+  renderAccounts();
+}
+
+let currentPayslip = null;
+async function deleteCostingLog(idx) {
+  if(!confirm("Burahin ang Pasahod record na ito?")) return;
+  const c = cloudDB.costing_logs[idx];
+  if(c && c.breakdown) {
+    c.breakdown.forEach(b => {
+      const it = cloudDB.items.find(x => x.name === b.name);
+      if(it) it.stock_qty = Math.max(0, (it.stock_qty||0) - b.qty);
+    });
+  }
+  cloudDB.costing_logs.splice(idx, 1);
+  await pushToCloud();
+  renderAll();
+}
+
+function openPayslip(idx) {
+  const c = cloudDB.costing_logs[idx];
+  if (!c) return;
+  currentPayslip = c;
+  document.getElementById('psShopName').innerText = cloudDB.settings.shop_name || "GARMENTSPRO SHOP";
+  document.getElementById('psWorker').innerText = c.worker;
+  document.getElementById('psDate').innerText = c.date;
+  document.getElementById('psBy').innerText = c.by || '-';
+  document.getElementById('psTotalSahod').innerText = fmt(c.labor);
+  const items = c.breakdown && c.breakdown.length > 0 ? c.breakdown : [{ name: 'Total Production', qty: c.pcs, rate: 0, total: c.labor }];
+    document.getElementById('psItemsBody').innerHTML = items.map(x => 
+    `<tr><td>${x.name}${x.rate ? ' (@₱' + x.rate + ')' : ''}</td><td>${x.qty}</td><td><strong>${fmt(x.total)}</strong></td></tr>`
+  ).join('');
+
+  document.getElementById('payslipModal').style.display = 'flex';
+}
+
+function closePayslip() { document.getElementById('payslipModal').style.display = 'none'; }
+
+function printPayslip() { window.print(); }
+
+function downloadPayslipImg() {
+  if (!currentPayslip) return alert("Walang napiling resibo.");
+  const c = currentPayslip;
+  const items = (c.breakdown && c.breakdown.length > 0) ? c.breakdown : [{ name: 'Total Production', qty: c.pcs, rate: 0, total: c.labor }];
+  const canvas = document.createElement('canvas');
+  const h = 280 + (items.length * 30);
+  canvas.width = 480;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, 480, h);
+  ctx.strokeStyle = '#1e3a8a';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(12, 12, 456, h - 24);
+
+  ctx.fillStyle = '#1e3a8a';
+  ctx.font = 'bold 22px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(cloudDB.settings.shop_name || 'GARMENTSPRO SHOP', 240, 50);
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('PAYSLIP / RESIBO NG SAHOD', 240, 72);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '15px sans-serif';
+  ctx.fillText('Mananahi: ' + c.worker, 30, 110);
+  ctx.fillText('Petsa: ' + c.date, 30, 134);
+  ctx.fillText('Encoded By: ' + (c.by || '-'), 30, 158);
+
+  ctx.beginPath();
+  ctx.moveTo(30, 174);
+  ctx.lineTo(450, 174);
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  let y = 202;
+  items.forEach(it => {
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '14px sans-serif';
+    ctx.fillText(it.name + ' (' + it.qty + ' pcs)', 30, y);
+    ctx.textAlign = 'right';
+    ctx.fillText(fmt(it.total), 450, y);
+    ctx.textAlign = 'left';
+    y += 30;
+  });
+
+  ctx.beginPath();
+  ctx.moveTo(30, y);
+  ctx.lineTo(450, y);
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  y += 34;
+  ctx.font = 'bold 18px sans-serif';
+  ctx.fillStyle = '#0f172a';
+  ctx.fillText('TOTAL SAHOD:', 30, y);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#16a34a';
+  ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(fmt(c.labor), 450, y);
+
+  const fileName = 'Payslip_' + String(c.worker).replace(/[^a-zA-Z0-9]/g, '_') + '_' + c.date + '.png';
+  canvas.toBlob(function(blob) {
+    if (!blob) return alert("Error generating image.");
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.style.display = 'none';
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }, 'image/png');
+}
+
+initLockScreen();
+setInterval(() => { if(!session) return; if(document.activeElement && ["INPUT","SELECT"].includes(document.activeElement.tagName)) return; let dirty=false; document.querySelectorAll(".cost-qty,.s-out,.s-in").forEach(i=>{if(parseInt(i.value||0)>0)dirty=true;}); if(!dirty) pullFromCloud(); }, 15000);
+</script></body></html>
