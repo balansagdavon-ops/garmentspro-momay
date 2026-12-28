@@ -53,7 +53,7 @@ input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;min-h
  div.boss-only:has(#telaPrice){flex-wrap:wrap}
  div.boss-only:has(#telaPrice) .btn{width:100%;margin:12px 0 0!important}
 }
-</style></head><body><div id="lockScreen"><div class="lock-card"><h2 style="margin:0 0 6px 0;color:#f97316;font-size:1.2rem">GARMENTSPRO 2026 CLOUD</h2><div style="text-align:left;margin-top:8px;border-top:1px solid #334155;padding-top:10px"><label style="color:#cbd5e1">Username</label><input type="text" id="loginUser" placeholder="Username" value="" autocomplete="off"><label style="color:#cbd5e1">Password</label><input type="password" id="loginPass" placeholder="Password" value="" ></div><button class="btn" onclick="enterCloudApp()">LOGIN</button><div id="lockErr" style="color:#f87171;font-size:.82rem;margin-top:8px;font-weight:bold"></div></div></div><header><div><h1 id="headerShopName">GARMENTSPRO CLOUD</h1><div class="sync-pill" id="syncStatus">Connecting...</div></div><div style="text-align:right"><span id="roleBadge" class="badge-staff">STAFF</span><br><a href="#" onclick="logoutApp()" style="color:#93c5fd;font-size:.72rem;text-decoration:underline">Logout</a></div></header><div class="nav-tabs"><button class="tab-btn active" onclick="openTab('tela',this)">1. FABRIC</button><button class="tab-btn" onclick="openTab('costing',this)">2. COSTING</button><button class="tab-btn" onclick="openTab('shop',this)">3. SHOP</button><button class="tab-btn boss-only" onclick="openTab('stocks',this)">4. STOCKS</button><button class="tab-btn boss-only" onclick="openTab('audit',this)">5. AUDIT</button></div><div class="container"><div id="tela" class="section active"><div class="card"><h2>Fabric Weighing (IN / OUT)</h2><div class="grid-2"><div><label>Transaction Type</label><select id="telaType" onchange="toggleTelaMode()"><option value="IN">Fabric IN</option><option value="OUT">Fabric OUT (Cut)</option></select></div><div><label>Date (Auto)</label><input type="date" id="telaDate" placeholder="" value="" ></div></div><div class="grid-2"><div><label>Weight (kg), use commas for multiple</label><input type="text" id="telaKilo" placeholder="e.g. 15.20" value="" ></div><div id="telaPcsDiv" style="display:none"><label>Pieces Cut (Optional)</label><input type="number" id="telaPcs" placeholder="e.g. 120" value="" ></div></div><button class="btn btn-accent" onclick="saveTela()">Save Weight</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0;border:none;padding:0">Fabric Summary</h2><div style="display:flex;gap:6px;align-items:center"><span style="font-size:.75rem;font-weight:700">Month:</span><input type="month" id="telaMonthFilter" placeholder="" value="" onchange="renderAll()" style="margin:0;padding:4px;font-size:.75rem;width:auto"><button class="btn btn-sm" style="background:#0f766e" onclick="exportTelaCSV()">Excel/CSV</button></div></div><div class="grid-4"><div class="stat-box green"><small>TOTAL FABRIC IN</small><div class="val" id="telaTotalInKg">0.00 kg</div></div><div class="stat-box red"><small>TOTAL FABRIC OUT</small><div class="val" id="telaTotalOutKg">0.00 kg</div></div><div class="stat-box"><small>REMAINING STOCK</small><div class="val" id="telaRemKg">0.00 kg</div></div><div class="stat-box orange boss-only"><small>STOCK VALUE</small><div class="val" id="telaRemPrice">₱0.00</div></div></div><div class="boss-only" style="margin-top:10px;display:flex;gap:8px;align-items:center"><label style="margin:0;white-space:nowrap">Price per kg (₱):</label><input type="number" id="telaPrice" placeholder="" value="" step="0.01" style="margin:0;width:100px" onchange="updateTelaPriceQuick()"><button class="btn btn-sm" style="background:#dc2626;margin-left:auto" onclick="archiveAndClearTela()">Archive & Reset</button></div></div><div class="grid-2"><div class="card"><h2>Fabric IN (Rolls)</h2><div class="table-wrap"><table><thead><tr><th>Kilo</th><th>Date/Time</th><th>By</th><th>Act</th></tr></thead><tbody id="telaInBody"></tbody></table></div></div><div class="card"><h2>Fabric OUT (Cut)</h2><div class="table-wrap"><table><thead><tr><th>Kilo</th><th>PCS</th><th>Date/Time</th><th>By</th><th>Act</th></tr></thead><tbody id="telaOutBody"></tbody></table></div></div></div></div><div id="costing" class="section"><div class="card boss-only"><h2>Payroll and Production (Boss Only)</h2><div class="grid-2"><div><label>Sewer Name</label><select id="costWorker"><option value="">Select sewer</option></select></div><div><label>Date</label><input type="date" id="costDate" placeholder="" value="" ></div></div><div class="grid-2"><div><label>Fabric Used (kg)</label><input type="number" id="costClothKg" placeholder="" value="0" step="0.01" oninput="calcCosting()"></div><div><label>Fabric Rate / kg (₱)</label><input type="number" id="costClothRate" placeholder="" value="220" step="0.01" oninput="calcCosting()"></div></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>PCS</th><th>Rate</th><th>Pay</th><th>Sales Value</th></tr></thead><tbody id="costingItemsBody"></tbody></table></div><div class="grid-4" style="margin-top:10px"><div class="stat-box"><small>TOTAL PCS</small><div class="val" id="cTotalPcs">0</div></div><div class="stat-box orange"><small>TOTAL PAY</small><div class="val" id="cTotalLabor">₱0.00</div></div><div class="stat-box"><small>GROSS SALES</small><div class="val" id="cGrossSales">₱0.00</div></div><div class="stat-box green"><small>NET INCOME</small><div class="val" id="cNetProfit">₱0.00</div></div></div><button class="btn" style="margin-top:12px" onclick="saveCosting()">Save Payroll & Add to Stocks</button></div><div class="card"><h2>Payroll History & Payslips</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Sewer</th><th>PCS</th><th>Pay</th><th>Profit (Boss)</th><th>Action</th></tr></thead><tbody id="costingHistoryBody"></tbody></table></div></div></div><div id="shop" class="section"><div class="card"><h2>Shop Computation (Out per Dozen / Return per Piece)</h2><div class="grid-2"><div><label>Date</label><input type="date" id="shopDate" placeholder="" value="" ></div><div><label>Seller</label><input type="text" id="shopSeller" placeholder="Name" value="" ></div></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Out Qty</th><th>Out Price</th><th>Out Total</th><th>Return Qty</th><th>Return Price</th><th>Return Total</th></tr></thead><tbody id="shopItemsBody"></tbody></table></div><div style="margin-top:12px"><label>CASH ON HAND (₱)</label><input type="number" id="shopCashOnhand" placeholder="" value="0" step="0.01" oninput="calcShop()" style="font-size:1.15rem;font-weight:bold"></div><div class="grid-4" style="margin-top:12px"><div class="stat-box"><small>ITEMS OUT TOTAL</small><div class="val" id="sPalabasTotal">₱0.00</div></div><div class="stat-box green"><small>ITEMS RETURNED TOTAL</small><div class="val" id="sPabalikTotal">₱0.00</div></div><div class="stat-box orange"><small>TOTAL SALES (Return + Cash)</small><div class="val" id="sTotalBenta">₱0.00</div></div><div class="stat-box" id="varianceBox"><small>OVERALL (Sales - Out)</small><div class="val" id="sVariance">₱0.00</div></div></div><button class="btn" style="margin-top:14px" onclick="saveShop()">Save Shop Computation</button></div><div class="card"><h2>Shop Remittance History</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Seller</th><th>Out</th><th>Return</th><th>Sales</th><th>Cash</th><th>Status</th></tr></thead><tbody id="shopHistoryBody"></tbody></table></div></div></div><div id="stocks" class="section"><div class="card"><h2>Manage Accounts (Boss & Staff)</h2><div class="grid-2"><div><label>New Staff Username</label><input type="text" id="newStaffUser" placeholder="e.g. juan" value="" ></div><div><label>Password</label><input type="text" id="newStaffPass" placeholder="e.g. 1234" value="" ></div></div><button class="btn btn-accent btn-sm" onclick="addStaffAccount()">+ Add Staff Account</button><div style="margin-top:10px"><div class="table-wrap"><table><thead><tr><th>Username</th><th>Password</th><th>Role</th><th>Action</th></tr></thead><tbody id="accountsTableBody"></tbody></table></div></div></div><div class="card"><h2>Shop Settings</h2><div class="grid-2"><div><label>Shop Name</label><input type="text" id="setShopName" placeholder="GARMENTSPRO SHOP" value="" ></div><div><label>Default Tela Price / kg (₱)</label><input type="number" id="setTelaPrice" placeholder="" value="220" step="0.01"></div></div><div style="display:flex;gap:8px"><button class="btn btn-sm" onclick="saveGeneralSettings()">Save Settings</button><button class="btn btn-sm" style="background:#475569" onclick="downloadCloudBackup()">Backup JSON</button></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0;border:none;padding:0">Live Stocks & Item Prices</h2><button class="btn btn-sm" style="background:#7c3aed" onclick="resetShopItemsPreset()">Load 9 Shop Items Preset</button></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Out (Doz)</th><th>Return (Pc)</th><th>Labor</th><th>Stock</th><th>Act</th></tr></thead><tbody id="settingsItemsBody"></tbody></table></div><div style="margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px"><label>Add Custom Item</label><div class="grid-4"><input type="text" id="newItemName" placeholder="Item Name" value="" ><input type="number" id="newItemPrice" placeholder="Out Price (Doz)" value="" step="0.01"><input type="number" id="newItemLabor" placeholder="Labor Rate" value="" step="0.01"><input type="number" id="newItemStock" placeholder="Initial Stock" value="" ></div><button class="btn btn-accent btn-sm" onclick="addNewItem()">+ Add Item</button></div></div></div><div id="audit" class="section"><div class="card"><h2>1. Daily Fabric Check (Boss vs. Staff)</h2><div class="table-wrap"><table><thead><tr><th>Date / Type</th><th>Weight per User</th><th>Status</th></tr></thead><tbody id="telaAuditTableBody"></tbody></table></div></div><div class="card"><h2>2. Physical Stock Audit</h2><div class="table-wrap"><table><thead><tr><th>Item</th><th>System Stock</th><th>Actual Count</th><th>Diff</th></tr></thead><tbody id="auditTableBody"></tbody></table></div></div><div class="card"><h2>3. Shop Remittance Audit</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Seller</th><th>Total Sales</th><th>Cash</th><th>Status</th></tr></thead><tbody id="shopAuditBody"></tbody></table></div></div></div></div><div id="payslipModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.85);z-index:99999;justify-content:center;align-items:center;padding:16px"><div style="background:#fff;border-radius:12px;width:100%;max-width:380px;padding:18px"><div id="payslipCaptureArea" style="background:#fff;padding:16px;border:2px dashed #94a3b8;border-radius:8px;color:#0f172a"><div style="text-align:center;border-bottom:1px solid #cbd5e1;padding-bottom:8px;margin-bottom:10px"><strong id="psShopName" style="font-size:1.1rem;color:#1e3a8a;display:block">GARMENTSPRO SHOP</strong><small style="color:#64748b;font-weight:700">PAYSLIP</small></div><div style="font-size:.85rem;margin-bottom:10px;line-height:1.5"><div><strong>Sewer: </strong><span id="psWorker"></span></div><div><strong>Date: </strong><span id="psDate"></span></div><div><strong>Encoded By: </strong><span id="psBy"></span></div></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>PCS</th><th>Amount</th></tr></thead><tbody id="psItemsBody"></tbody></table></div><div style="border-top:2px solid #0f172a;padding-top:8px;display:flex;justify-content:space-between;align-items:center;margin-top:8px"><strong>TOTAL PAY:</strong><strong id="psTotalSahod" style="font-size:1.25rem;color:#16a34a">₱0.00</strong></div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-sm" style="flex:1;background:#1e3a8a" onclick="printPayslip()">Print Payslip</button><button class="btn btn-sm" style="flex:1;background:#16a34a" onclick="downloadPayslipImg()">Save Image</button><button class="btn btn-sm" style="flex:1;background:#475569" onclick="closePayslip()">Close</button></div></div></div><script>
+</style></head><body><div id="lockScreen"><div class="lock-card"><h2 style="margin:0 0 6px 0;color:#f97316;font-size:1.2rem">GARMENTSPRO 2026 CLOUD</h2><div style="text-align:left;margin-top:8px;border-top:1px solid #334155;padding-top:10px"><label style="color:#cbd5e1">Username</label><input type="text" id="loginUser" placeholder="Username" value="" autocomplete="off"><label style="color:#cbd5e1">Password</label><input type="password" id="loginPass" placeholder="Password" value="" ></div><button class="btn" onclick="enterCloudApp()">LOGIN</button><div id="lockErr" style="color:#f87171;font-size:.82rem;margin-top:8px;font-weight:bold"></div></div></div><header><div><h1 id="headerShopName">GARMENTSPRO CLOUD</h1><div class="sync-pill" id="syncStatus">Connecting...</div></div><div style="text-align:right"><span id="roleBadge" class="badge-staff">STAFF</span><br><a href="#" onclick="logoutApp()" style="color:#93c5fd;font-size:.72rem;text-decoration:underline">Logout</a></div></header><div class="nav-tabs"><button class="tab-btn active" onclick="openTab('tela',this)">1. FABRIC</button><button class="tab-btn" onclick="openTab('costing',this)">2. COSTING</button><button class="tab-btn" onclick="openTab('shop',this)">3. SHOP</button><button class="tab-btn boss-only" onclick="openTab('stocks',this)">4. STOCKS</button><button class="tab-btn boss-only" onclick="openTab('audit',this)">5. AUDIT</button></div><div class="container"><div id="tela" class="section active"><div class="card"><h2>Fabric Weighing (IN / OUT)</h2><div class="grid-2"><div><label>Transaction Type</label><select id="telaType" onchange="toggleTelaMode()"><option value="IN">Fabric IN</option><option value="OUT">Fabric OUT (Cut)</option></select></div><div><label>Date (Auto)</label><input type="date" id="telaDate" placeholder="" value="" ></div></div><div class="grid-2"><div><label>Weight (kg), use commas for multiple</label><input type="text" id="telaKilo" placeholder="e.g. 15.20" value="" ></div><div id="telaPcsDiv" style="display:none"><label>Pieces Cut (Optional)</label><input type="number" id="telaPcs" placeholder="e.g. 120" value="" ></div></div><button class="btn btn-accent" onclick="saveTela()">Save Weight</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0;border:none;padding:0">Fabric Summary</h2><div style="display:flex;gap:6px;align-items:center"><span style="font-size:.75rem;font-weight:700">Month:</span><input type="month" id="telaMonthFilter" placeholder="" value="" onchange="renderAll()" style="margin:0;padding:4px;font-size:.75rem;width:auto"><button class="btn btn-sm" style="background:#0f766e" onclick="exportTelaCSV()">Excel/CSV</button></div></div><div class="grid-4"><div class="stat-box green"><small>TOTAL FABRIC IN</small><div class="val" id="telaTotalInKg">0.00 kg</div></div><div class="stat-box red"><small>TOTAL FABRIC OUT</small><div class="val" id="telaTotalOutKg">0.00 kg</div></div><div class="stat-box"><small>REMAINING STOCK</small><div class="val" id="telaRemKg">0.00 kg</div></div><div class="stat-box orange boss-only"><small>STOCK VALUE</small><div class="val" id="telaRemPrice">₱0.00</div></div></div><div class="boss-only" style="margin-top:10px;display:flex;gap:8px;align-items:center"><label style="margin:0;white-space:nowrap">Price per kg (₱):</label><input type="number" id="telaPrice" placeholder="" value="" step="0.01" style="margin:0;width:100px" onchange="updateTelaPriceQuick()"><button class="btn btn-sm" style="background:#dc2626;margin-left:auto" onclick="archiveAndClearTela()">Archive & Reset</button></div></div><div class="grid-2"><div class="card"><h2>Fabric IN (Rolls)</h2><div class="table-wrap"><table><thead><tr><th>Kilo</th><th>Date/Time</th><th>By</th><th>Act</th></tr></thead><tbody id="telaInBody"></tbody></table></div></div><div class="card"><h2>Fabric OUT (Cut)</h2><div class="table-wrap"><table><thead><tr><th>Kilo</th><th>PCS</th><th>Date/Time</th><th>By</th><th>Act</th></tr></thead><tbody id="telaOutBody"></tbody></table></div></div></div></div><div id="costing" class="section"><div class="card boss-only"><h2>Payroll and Production (Boss Only)</h2><div class="grid-2"><div><label>Sewer Name</label><select id="costWorker"><option value="">Select sewer</option></select></div><div><label>Date</label><input type="date" id="costDate" placeholder="" value="" ></div></div><div class="grid-2"><div><label>Fabric Used (kg)</label><input type="number" id="costClothKg" placeholder="" value="0" step="0.01" oninput="calcCosting()"></div><div><label>Fabric Rate / kg (₱)</label><input type="number" id="costClothRate" placeholder="" value="220" step="0.01" oninput="calcCosting()"></div></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>PCS</th><th>Rate</th><th>Pay</th><th>Sales Value</th></tr></thead><tbody id="costingItemsBody"></tbody></table></div><div class="grid-4" style="margin-top:10px"><div class="stat-box"><small>TOTAL PCS</small><div class="val" id="cTotalPcs">0</div></div><div class="stat-box orange"><small>TOTAL PAY</small><div class="val" id="cTotalLabor">₱0.00</div></div><div class="stat-box"><small>GROSS SALES</small><div class="val" id="cGrossSales">₱0.00</div></div><div class="stat-box green"><small>NET INCOME</small><div class="val" id="cNetProfit">₱0.00</div></div></div><button class="btn" style="margin-top:12px" onclick="saveCosting()">Save Payroll & Add to Stocks</button></div><div class="card"><h2>Payroll History & Payslips</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Sewer</th><th>PCS</th><th>Pay</th><th>Profit (Boss)</th><th>Action</th></tr></thead><tbody id="costingHistoryBody"></tbody></table></div></div></div><div id="shop" class="section"><div class="card"><h2>Shop Computation (Out per Dozen / Return per Piece)</h2><div class="grid-2"><div><label>Date</label><input type="date" id="shopDate" placeholder="" value="" ></div><div><label>Seller</label><input type="text" id="shopSeller" placeholder="Name" value="" ></div></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Out Qty</th><th>Out Price</th><th>Out Total</th><th>Return Qty</th><th>Return Price</th><th>Return Total</th></tr></thead><tbody id="shopItemsBody"></tbody></table></div><div style="margin-top:12px"><label>CASH ON HAND (₱)</label><input type="number" id="shopCashOnhand" placeholder="" value="0" step="0.01" oninput="calcShop()" style="font-size:1.15rem;font-weight:bold"></div><div class="grid-4" style="margin-top:12px"><div class="stat-box"><small>ITEMS OUT TOTAL</small><div class="val" id="sPalabasTotal">₱0.00</div></div><div class="stat-box green"><small>ITEMS RETURNED TOTAL</small><div class="val" id="sPabalikTotal">₱0.00</div></div><div class="stat-box orange"><small>TOTAL SALES (Return + Cash)</small><div class="val" id="sTotalBenta">₱0.00</div></div><div class="stat-box" id="varianceBox"><small>OVERALL (Sales - Out)</small><div class="val" id="sVariance">₱0.00</div></div></div><button class="btn" style="margin-top:14px" onclick="saveShop()">Save Shop Computation</button></div><div class="card"><h2>Shop Remittance History</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Seller</th><th>Out</th><th>Return</th><th>Sales</th><th>Cash</th><th>Status</th></tr></thead><tbody id="shopHistoryBody"></tbody></table></div></div></div><div id="stocks" class="section"><div class="card"><h2>Manage Accounts (Boss & Staff)</h2><div class="grid-2"><div><label>New Staff Username</label><input type="text" id="newStaffUser" placeholder="e.g. juan" value="" ></div><div><label>Password</label><input type="text" id="newStaffPass" placeholder="e.g. 1234" value="" ></div></div><button class="btn btn-accent btn-sm" onclick="addStaffAccount()">+ Add Staff Account</button><div style="margin-top:10px"><div class="table-wrap"><table><thead><tr><th>Username</th><th>Password</th><th>Role</th><th>Action</th></tr></thead><tbody id="accountsTableBody"></tbody></table></div></div></div><div class="card"><h2>Shop Settings</h2><div class="grid-2"><div><label>Shop Name</label><input type="text" id="setShopName" placeholder="GARMENTSPRO SHOP" value="" ></div><div><label>Default Tela Price / kg (₱)</label><input type="number" id="setTelaPrice" placeholder="" value="220" step="0.01"></div></div><div style="display:flex;gap:8px"><button class="btn btn-sm" onclick="saveGeneralSettings()">Save Settings</button><button class="btn btn-sm" style="background:#475569" onclick="downloadCloudBackup()">Backup JSON</button></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0;border:none;padding:0">Live Stocks & Item Prices</h2><button class="btn btn-sm" style="background:#7c3aed" onclick="resetShopItemsPreset()">Load 9 Shop Items Preset</button></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Out (Doz)</th><th>Return (Pc)</th><th>Labor</th><th>Stock</th><th>Act</th></tr></thead><tbody id="settingsItemsBody"></tbody></table></div><div style="margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px"><label>Add Custom Item</label><div class="grid-4"><input type="text" id="newItemName" placeholder="Item Name" value="" ><input type="number" id="newItemPrice" placeholder="Out Price (Doz)" value="" step="0.01"><input type="number" id="newItemLabor" placeholder="Labor Rate" value="" step="0.01"><input type="number" id="newItemStock" placeholder="Initial Stock" value="" ></div><button class="btn btn-accent btn-sm" onclick="addNewItem()">+ Add Item</button></div></div></div><div id="audit" class="section"><div class="card"><h2>1. Daily Fabric Check (per user)</h2><div id="telaAuditTableBody"></div></div><div class="card"><h2>2. Physical Stock Audit</h2><div class="table-wrap"><table><thead><tr><th>Item</th><th>System Stock</th><th>Actual Count</th><th>Diff</th></tr></thead><tbody id="auditTableBody"></tbody></table></div></div><div class="card"><h2>3. Shop Remittance Audit</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Seller</th><th>Total Sales</th><th>Cash</th><th>Status</th></tr></thead><tbody id="shopAuditBody"></tbody></table></div></div></div></div><div id="payslipModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.85);z-index:99999;justify-content:center;align-items:center;padding:16px"><div style="background:#fff;border-radius:12px;width:100%;max-width:380px;padding:18px"><div id="payslipCaptureArea" style="background:#fff;padding:16px;border:2px dashed #94a3b8;border-radius:8px;color:#0f172a"><div style="text-align:center;border-bottom:1px solid #cbd5e1;padding-bottom:8px;margin-bottom:10px"><strong id="psShopName" style="font-size:1.1rem;color:#1e3a8a;display:block">GARMENTSPRO SHOP</strong><small style="color:#64748b;font-weight:700">PAYSLIP</small></div><div style="font-size:.85rem;margin-bottom:10px;line-height:1.5"><div><strong>Sewer: </strong><span id="psWorker"></span></div><div><strong>Date: </strong><span id="psDate"></span></div><div><strong>Encoded By: </strong><span id="psBy"></span></div></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>PCS</th><th>Amount</th></tr></thead><tbody id="psItemsBody"></tbody></table></div><div style="border-top:2px solid #0f172a;padding-top:8px;display:flex;justify-content:space-between;align-items:center;margin-top:8px"><strong>TOTAL PAY:</strong><strong id="psTotalSahod" style="font-size:1.25rem;color:#16a34a">₱0.00</strong></div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-sm" style="flex:1;background:#1e3a8a" onclick="printPayslip()">Print Payslip</button><button class="btn btn-sm" style="flex:1;background:#16a34a" onclick="downloadPayslipImg()">Save Image</button><button class="btn btn-sm" style="flex:1;background:#475569" onclick="closePayslip()">Close</button></div></div></div><script>
 const DB_URL = "https://" + "garmentspro-jonah-default-rtdb.asia-southeast1.firebasedatabase.app";
 
 
@@ -138,6 +138,7 @@ async function enterCloudApp() {
       cloudDB.costing_logs = remote.costing_logs || [];
       cloudDB.shop_logs = remote.shop_logs || [];
     }
+    baseDB = clone(cloudDB);
     if (!cloudDB.accounts || cloudDB.accounts.length === 0) {
       cloudDB.accounts = [{ username: "boss", password: "1234", role: "BOSS" }];
       await pushToCloud();
@@ -160,14 +161,79 @@ async function enterCloudApp() {
   }
 }
 
-async function pushToCloud() {
-  document.getElementById('syncStatus').innerText = "Syncing to Cloud...";
-  await fetch(DB_URL + '/shops/' + MAIN_SHOP_ID + '.json', {
-    method: 'PUT',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(cloudDB)
+const clone = o => JSON.parse(JSON.stringify(o));
+const stable = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((r, x) => (r[x] = v[x], r), {}) : v);
+let baseDB = clone(cloudDB);
+
+// Apply only what THIS phone changed (base -> local) on top of the latest cloud data
+function mergeList(base, local, remote) {
+  const out = (remote || []).slice(), left = (local || []).slice();
+  (base || []).forEach(b => {
+    const k = stable(b), i = left.findIndex(x => stable(x) === k);
+    if (i >= 0) { left.splice(i, 1); return; }
+    const j = out.findIndex(x => stable(x) === k);
+    if (j >= 0) out.splice(j, 1);
   });
-  document.getElementById('syncStatus').innerText = 'Live Synced • ' + (session ? session.userName : '');
+  return out.concat(left);
+}
+
+function mergeItems(base, local, remote) {
+  const byId = list => new Map((list || []).map(x => [x.id, x]));
+  const b = byId(base), l = byId(local), out = byId(remote);
+  b.forEach((v, id) => { if (!l.has(id)) out.delete(id); });
+  l.forEach((mine, id) => {
+    const old = b.get(id), now = out.get(id);
+    if (!old) { out.set(now ? Math.max(...out.keys()) + 1 : id, mine); return; }
+    if (!now) return;
+    const item = Object.assign({}, now);
+    Object.keys(mine).forEach(f => { if (mine[f] !== old[f]) item[f] = mine[f]; });
+    item.stock_qty = (now.stock_qty || 0) + (mine.stock_qty || 0) - (old.stock_qty || 0);
+    out.set(id, item);
+  });
+  return Array.from(out.values());
+}
+
+function mergeDB(base, local, remote) {
+  if (!remote || !remote.settings) return local;
+  const out = Object.assign({}, remote);
+  out.settings = Object.assign({}, remote.settings);
+  Object.keys(local.settings).forEach(f => { if (local.settings[f] !== base.settings[f]) out.settings[f] = local.settings[f]; });
+  ['accounts', 'tela_logs', 'costing_logs', 'shop_logs'].forEach(n => out[n] = mergeList(base[n], local[n], remote[n]));
+  out.items = mergeItems(base.items, local.items, remote.items);
+  return out;
+}
+
+let saveQueue = Promise.resolve();
+function pushToCloud() {
+  const run = saveQueue.then(doPush);
+  saveQueue = run.catch(() => {});
+  return run;
+}
+
+async function doPush() {
+  const url = DB_URL + '/shops/' + MAIN_SHOP_ID + '.json';
+  const status = document.getElementById('syncStatus');
+  status.innerText = "Syncing to Cloud...";
+  try {
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const res = await fetch(url, { headers: { 'X-Firebase-ETag': 'true' }, cache: 'no-store' });
+      if (!res.ok) throw new Error('read');
+      const etag = res.headers.get('ETag');
+      const merged = mergeDB(baseDB, cloudDB, await res.json());
+      const put = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'if-match': etag }, body: JSON.stringify(merged) });
+      if (put.status === 412) continue; // someone else saved first, try again
+      if (!put.ok) throw new Error('write');
+      cloudDB = merged;
+      baseDB = clone(merged);
+      status.innerText = 'Live Synced • ' + (session ? session.userName : '');
+      return;
+    }
+    throw new Error('busy');
+  } catch (e) {
+    status.innerText = 'NOT SAVED';
+    alert('NOT SAVED. Check the internet, refresh the page, then try again.');
+    throw e;
+  }
 }
 
 async function pullFromCloud() {
@@ -182,6 +248,7 @@ async function pullFromCloud() {
       cloudDB.tela_logs = remote.tela_logs || [];
       cloudDB.costing_logs = remote.costing_logs || [];
       cloudDB.shop_logs = remote.shop_logs || [];
+      baseDB = clone(cloudDB);
       renderAll();
       document.getElementById('syncStatus').innerText = 'Live Synced • ' + session.userName;
     }
@@ -234,6 +301,19 @@ async function saveTela() {
   renderAll();
 }
 
+async function chooseRecord(key, name) {
+  if (name && !confirm('Count only the record of ' + name + ' for this date?')) return;
+  cloudDB.tela_logs = cloudDB.tela_logs.map(t => {
+    if (t.date + '__' + t.type !== key) return t;
+    const x = Object.assign({}, t);
+    delete x.chosen; delete x.excluded;
+    if (name) { if ((t.by || 'Unknown').trim() === name) x.chosen = true; else x.excluded = true; }
+    return x;
+  });
+  await pushToCloud();
+  renderAll();
+}
+
 async function deleteTelaLog(idx) {
   if (!confirm("Delete this weight entry?")) return;
   cloudDB.tela_logs.splice(idx, 1);
@@ -243,9 +323,9 @@ async function deleteTelaLog(idx) {
 
 function exportTelaCSV() {
   const nl = String.fromCharCode(10);
-  let csv = "Type,Kilo,PCS,Date,Time,By,Price,Total" + nl;
+  let csv = "Type,Kilo,PCS,Date,Time,By,Price,Total,Counted" + nl;
   cloudDB.tela_logs.forEach(t => {
-    csv += [t.type, t.kilo||0, t.pcs||0, t.date, t.time||'', t.by||'', t.price||0, t.total||0].join(',') + nl;
+    csv += [t.type, t.kilo||0, t.pcs||0, t.date, t.time||'', t.by||'', t.price||0, t.total||0, t.excluded ? 'NO' : 'YES'].join(',') + nl;
   });
   const blob = new Blob([csv], {type: 'text/csv'});
   const a = document.createElement('a');
@@ -516,38 +596,36 @@ function renderAudit() {
       const key = t.date + '__' + t.type;
       if (!groups[key]) groups[key] = { date: t.date, type: t.type, users: {} };
       const user = (t.by || 'Unknown').trim();
-      groups[key].users[user] = (groups[key].users[user] || 0) + parseFloat(t.kilo || 0);
+      (groups[key].users[user] = groups[key].users[user] || []).push(t);
     });
     const keys = Object.keys(groups).sort().reverse();
-    if (keys.length === 0) {
-      const td = mk('td', { colSpan: 3, innerText: 'No fabric records yet.' });
-      td.style.textAlign = 'center'; td.style.color = '#64748b';
-      tbody.appendChild(mk('tr', {}, [td]));
-    } else {
-      keys.forEach(k => {
-        const g = groups[k], names = Object.keys(g.users);
-        const userTd = mk('td', {});
-        names.forEach((n, i) => {
-          if (i > 0) userTd.appendChild(mk('br'));
-          userTd.appendChild(mk('strong', { innerText: n + ': ' }));
-          userTd.appendChild(document.createTextNode(g.users[n].toFixed(2) + ' kg'));
-        });
-        let stText = 'Waiting for 2nd user', stColor = '#d97706';
-        if (names.length >= 2) {
-          const vals = names.map(n => g.users[n]);
-          const diff = Math.max(...vals) - Math.min(...vals);
-          if (diff < 0.01) { stText = 'MATCH'; stColor = '#16a34a'; }
-          else { stText = 'DISCREPANCY (' + diff.toFixed(2) + ' kg)'; stColor = '#dc2626'; }
-        }
-        const stTd = mk('td', { innerText: stText });
-        stTd.style.fontWeight = 'bold'; stTd.style.color = stColor;
-        tbody.appendChild(mk('tr', {}, [
-          mk('td', {}, [mk('strong', { innerText: g.date }), mk('br'), g.type]),
-          userTd,
-          stTd
-        ]));
+    if (!keys.length) tbody.appendChild(mk('div', { innerText: 'No fabric records yet.' }));
+    keys.forEach(k => {
+      const g = groups[k], names = Object.keys(g.users);
+      const lists = names.map(n => g.users[n].map(t => Number(t.kilo || 0).toFixed(2)).sort().join(','));
+      const chosen = names.find(n => g.users[n].some(t => t.chosen));
+      let text = 'Waiting for 2nd user', color = '#d97706';
+      if (names.length > 1) {
+        const same = lists.every(x => x === lists[0]);
+        text = same ? 'MATCH' : 'NOT MATCHING';
+        color = same ? '#16a34a' : '#dc2626';
+        if (!chosen) text += ' - choose one (all are counted for now)';
+      }
+      const head = mk('div', { innerText: g.date + '  ' + g.type + '  |  ' + text });
+      head.style.cssText = 'font-weight:700;margin:12px 0 6px;color:' + color;
+      const row = mk('div');
+      row.style.cssText = 'display:flex;gap:8px;overflow-x:auto;align-items:flex-start';
+      names.forEach(n => {
+        const list = g.users[n], counted = list.some(t => !t.excluded);
+        const body = mk('tbody', {}, list.map((t, i) => mk('tr', {}, [mk('td', {}, [String(i + 1)]), mk('td', {}, [Number(t.kilo || 0).toFixed(2)])])));
+        body.appendChild(mk('tr', {}, [mk('td', {}, [mk('strong', { innerText: 'Total' })]), mk('td', {}, [mk('strong', { innerText: list.reduce((s, t) => s + Number(t.kilo || 0), 0).toFixed(2) + ' kg' })])]));
+        const box = mk('div', {}, [mk('strong', { innerText: n + (counted ? '' : ' (not counted)') }), mk('table', {}, [body])]);
+        box.style.cssText = 'flex:1;min-width:145px;border:1px solid #e2e8f0;border-radius:8px;padding:8px;background:' + (counted ? '#fff' : '#f1f5f9');
+        if (names.length > 1) box.appendChild(mk('button', { className: 'btn btn-sm', innerText: n === chosen ? 'Chosen (Undo)' : 'Use this record', onclick: () => chooseRecord(k, n === chosen ? null : n) }));
+        row.appendChild(box);
       });
-    }
+      tbody.appendChild(mk('div', {}, [head, row]));
+    });
   }
 
   const ab = document.getElementById('auditTableBody');
@@ -604,6 +682,7 @@ function renderAll() {
   const visibleTela = mFilter ? cloudDB.tela_logs.filter(t => (t.date||'').startsWith(mFilter)) : cloudDB.tela_logs;
   let inKg = 0, outKg = 0, outPcs = 0;
   visibleTela.forEach(t => {
+    if (t.excluded) return;
     if(t.type==='IN') inKg += parseFloat(t.kilo||0);
     else { outKg += parseFloat(t.kilo||0); outPcs += parseInt(t.pcs||0); }
   });
@@ -613,7 +692,7 @@ function renderAll() {
   document.getElementById('telaRemKg').innerText = remKg.toFixed(2) + ' kg';
   document.getElementById('telaRemPrice').innerText = fmt(remKg * (cloudDB.settings.tela_price_per_kg || 220));
 
-  const indexedLogs = cloudDB.tela_logs.map((t, idx) => Object.assign({}, t, {_idx: idx})).filter(t => !mFilter || (t.date||'').startsWith(mFilter)).reverse();
+  const indexedLogs = cloudDB.tela_logs.map((t, idx) => Object.assign({}, t, {_idx: idx})).filter(t => !mFilter || (t.date||'').startsWith(mFilter)).filter(t => isBoss || t.by === session.userName).reverse();
   const inBody = document.getElementById('telaInBody');
   inBody.innerHTML = '';
   indexedLogs.filter(t => t.type === 'IN').forEach(t => {
